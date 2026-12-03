@@ -13,6 +13,7 @@ import { Feather } from "@expo/vector-icons";
 import { routeAccueilPourRole } from "../utils/roleRoute";
 import { useStore } from "../store/useStore";
 import { useRouter } from "expo-router";
+import { messageErreurApi } from "../utils/erreurApi";
 import { rs, rf } from "../utils/responsive";
 import { C } from "../utils/theme";
 import AredLogo from "../components/AredLogo";
@@ -75,7 +76,7 @@ export default function LoginScreen() {
       } else {
         Alert.alert(
           "Connexion refusée",
-          e.response.data?.detail ?? "Identifiant ou mot de passe incorrect.",
+          messageErreurApi(e, "Identifiant ou mot de passe incorrect."),
         );
       }
     }

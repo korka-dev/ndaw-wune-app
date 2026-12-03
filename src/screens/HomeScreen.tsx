@@ -37,6 +37,7 @@ import {
 } from "../services/notifications";
 import NotificationSetupModal from "../components/NotificationSetupModal";
 import { trackUsage } from "../services/usage";
+import { messageErreurApi } from "../utils/erreurApi";
 
 /* ── Utilitaires ─────────────────────────────────────────────── */
 function pad(n: number) { return String(n).padStart(2, "0"); }
@@ -837,7 +838,7 @@ export default function HomeScreen() {
       }
       Alert.alert("Rapport envoyé !", isOnline ? "Séance terminée." : "Enregistré hors-ligne.");
     } catch (e: any) {
-      Alert.alert("Erreur", e?.response?.data?.detail ?? "Erreur lors de l'envoi.");
+      Alert.alert("Erreur", messageErreurApi(e, "Erreur lors de l'envoi."));
     } finally {
       setSubmitting(false);
     }

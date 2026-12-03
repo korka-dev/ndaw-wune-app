@@ -8,6 +8,7 @@ import UpdateModal from "../src/components/UpdateModal";
 import AppUpdateRequired from "../src/components/AppUpdateRequired";
 import AppLockGate from "../src/components/AppLockGate";
 import AlerteWebHote from "../src/components/AlerteWeb";
+import EcranErreur from "../src/components/EcranErreur";
 import { initDB } from "../src/services/db";
 import {
   setupNotifications,
@@ -16,6 +17,10 @@ import {
   addNotificationReceivedListener,
   addNotificationResponseReceivedListener,
 } from "../src/services/notifications";
+
+// Filet de sécurité expo-router : une exception pendant l'affichage d'un écran
+// montre un écran « Réessayer » au lieu d'une page blanche.
+export { EcranErreur as ErrorBoundary };
 
 // Empêcher le splash natif de se cacher automatiquement
 SplashScreen.preventAutoHideAsync();

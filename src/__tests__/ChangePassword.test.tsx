@@ -49,3 +49,21 @@ describe("ChangePasswordScreen", () => {
     expect(kav.props.behavior).toBe("padding");
   });
 });
+
+describe("ChangePasswordScreen — règle des 8 caractères", () => {
+  test("le bouton reste désactivé sous 8 caractères, actif à partir de 8", () => {
+    const { TextInput, TouchableOpacity } = require("react-native");
+    let root!: ReturnType<typeof create>;
+    act(() => { root = create(<ChangePasswordScreen />); });
+    const [nouveau, confirmation] = root.root.findAllByType(TextInput);
+    const bouton = () => root.root.findAllByType(TouchableOpacity).find(
+      (t: any) => t.findAllByType(Text).some((x: any) => x.props.children === "Enregistrer et se reconnecter"),
+    );
+
+    act(() => { nouveau.props.onChangeText("abc12"); confirmation.props.onChangeText("abc12"); });
+    expect(bouton()!.props.disabled).toBe(true);
+
+    act(() => { nouveau.props.onChangeText("abcd1234"); confirmation.props.onChangeText("abcd1234"); });
+    expect(bouton()!.props.disabled).toBe(false);
+  });
+});

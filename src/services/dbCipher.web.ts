@@ -40,11 +40,24 @@ export function ouvrirBaseLocale(): SQLite.SQLiteDatabase {
     return SQLite.openDatabaseSync(BASE_CLAIRE);
   } catch (e) {
     console.warn("[DB] Base locale du navigateur indisponible, l'app continue sans cache hors-ligne :", e);
-    Alert.alert(
-      "NDAW WUNE est ouverte ailleurs",
-      "L'application semble ouverte dans un autre onglet. Elle fonctionne, mais sans enregistrement hors-ligne.\n\n" +
-        "Fermez les autres onglets NDAW WUNE, puis rouvrez l'application.",
-    );
+    // Deux causes possibles, deux messages : sans isolation cross-origin (en-têtes
+    // COOP/COEP absents, ou navigateur trop ancien), la base ne peut s'ouvrir dans
+    // AUCUN onglet — parler d'« autre onglet » enverrait l'utilisateur sur une
+    // fausse piste.
+    const isolee = typeof globalThis !== "undefined" && (globalThis as { crossOriginIsolated?: boolean }).crossOriginIsolated === true;
+    if (!isolee) {
+      Alert.alert(
+        "Mode hors-ligne indisponible",
+        "Ce navigateur ne permet pas l'enregistrement hors-ligne de NDAW WUNE. L'application fonctionne normalement avec une connexion internet.\n\n" +
+          "Mettez à jour le navigateur, ou utilisez Chrome (Android) ou Safari (iPhone).",
+      );
+    } else {
+      Alert.alert(
+        "NDAW WUNE est ouverte ailleurs",
+        "L'application semble ouverte dans un autre onglet. Elle fonctionne, mais sans enregistrement hors-ligne.\n\n" +
+          "Fermez les autres onglets NDAW WUNE, puis rouvrez l'application.",
+      );
+    }
     return baseVide();
   }
 }
