@@ -43,8 +43,12 @@ export default function NetworkWatcher() {
   // ── Sync protégée contre les appels simultanés ─────────────────────────────
   const doSync = async (reason: string) => {
     if (isSyncing.current) return;
-    const { token, isOnline: online } = useStore.getState();
+    const { token, isOnline: online, mustChangePassword } = useStore.getState();
     if (!token || !online) return;
+    // Mot de passe temporaire pas encore changé : l'API refuse tout (403) hors
+    // changement de mot de passe — inutile de synchroniser, et surtout de
+    // relancer une navigation pendant que l'utilisateur est sur cet écran.
+    if (mustChangePassword) return;
 
     isSyncing.current = true;
     console.log(`[Sync] Déclenchement — ${reason}`);
@@ -91,6 +95,9 @@ export default function NetworkWatcher() {
     // APP-08 : l'API exige le changement du mot de passe temporaire.
     onPasswordChangeRequired(() => {
       setSecure("must_change_password", "1").catch(() => {});
+      // Déjà en attente de changement : l'écran est (ou va être) affiché par la
+      // connexion — une seconde navigation le démonterait pour rien.
+      if (useStore.getState().mustChangePassword) return;
       useStore.setState({ mustChangePassword: true });
       router.replace("/change-password");
     });

@@ -2,18 +2,19 @@
  * Écran Nouveau mot de passe.
  * Structure et styles identiques à LoginScreen.
  */
-import React, { useState, useRef, type ComponentRef } from "react";
+import React, { useEffect, useState, useRef, type ComponentRef } from "react";
 import {
   View, Text, TextInput, TouchableOpacity, StyleSheet,
   ScrollView, ActivityIndicator, Alert,
-  KeyboardAvoidingView, Platform,
+  KeyboardAvoidingView, Keyboard,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { api } from "../services/api";
 import { clearCache } from "../services/cache";
-import { clearAuthTokens } from "../services/secureStorage";
+import { clearAuthTokens, deleteSecure } from "../services/secureStorage";
+import { useStore } from "../store/useStore";
 import { rs, rf } from "../utils/responsive";
 import { C } from "../utils/theme";
 import AredLogo from "../components/AredLogo";
@@ -29,6 +30,12 @@ export default function ChangePasswordScreen() {
   const [showConf, setShowConf] = useState(false);
   const [loading,  setLoading]  = useState(false);
 
+  // L'écran s'ouvre juste après la saisie du mot de passe sur l'écran de connexion :
+  // le clavier est encore affiché. On le ferme pour que la mise en page démarre
+  // avec la hauteur complète de l'écran (sinon, sur Android, le contenu peut se
+  // retrouver écrasé à hauteur nulle : page blanche).
+  useEffect(() => { Keyboard.dismiss(); }, []);
+
   const isValid = newPwd.length > 0 && newPwd === confPwd;
 
   const handleSubmit = async () => {
@@ -43,7 +50,12 @@ export default function ChangePasswordScreen() {
       // multiRemove ne les effaçait pas. Le serveur les a de toute façon
       // invalidés au changement de mot de passe (APP-08).
       await clearAuthTokens();
+      await deleteSecure("must_change_password").catch(() => {});
       await clearCache();
+      // État mémoire remis à zéro : sinon l'ancien jeton (désormais révoqué) et
+      // l'indicateur « mot de passe à changer » resteraient actifs jusqu'à la
+      // prochaine connexion.
+      useStore.setState({ token: null, user: null, syncData: null, mustChangePassword: false });
       // Sur le web, Alert.alert passe par AlerteWeb (fenêtre dans l'app).
       Alert.alert(
         "Mot de passe modifié",
@@ -59,9 +71,13 @@ export default function ChangePasswordScreen() {
 
   return (
     <SafeAreaView style={s.root} edges={["top", "bottom"]}>
+      {/* « padding » (et non « height ») sur Android : « height » fige la hauteur
+          mesurée au premier rendu — si le clavier est ouvert à ce moment, tout le
+          contenu est écrasé et l'écran reste vide. « padding » n'ajoute de marge
+          que lorsque le clavier recouvre réellement le champ. */}
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        behavior="padding"
       >
         {/* ── Bouton retour ── identique au login ── */}
         <BackButton onPress={() => router.back()} style={{ alignSelf: "flex-start" }} />

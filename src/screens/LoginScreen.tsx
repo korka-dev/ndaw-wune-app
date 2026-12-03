@@ -5,7 +5,7 @@
 import React, { useState, useRef, type ComponentRef } from "react";
 import {
   View, Text, TextInput, TouchableOpacity,
-  StyleSheet, KeyboardAvoidingView, Platform,
+  StyleSheet, KeyboardAvoidingView, Keyboard,
   ActivityIndicator, Alert, ScrollView,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -56,6 +56,9 @@ export default function LoginScreen() {
     }
     try {
       const { mustChangePassword } = await login(rawPhone, password);
+      // Fermer le clavier AVANT de changer d'écran : l'écran suivant (changement
+      // du mot de passe temporaire) ne doit pas se monter clavier ouvert.
+      Keyboard.dismiss();
       if (mustChangePassword) {
         router.replace("/change-password");
       } else {
@@ -82,7 +85,7 @@ export default function LoginScreen() {
     <SafeAreaView style={s.root} edges={["top", "bottom"]}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        behavior="padding"
       >
         {/* Bouton retour */}
         <BackButton onPress={() => router.back()} style={{ alignSelf: "flex-start" }} />
