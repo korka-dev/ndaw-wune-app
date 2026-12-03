@@ -50,8 +50,8 @@ describe("ChangePasswordScreen", () => {
   });
 });
 
-describe("ChangePasswordScreen — règle des 8 caractères", () => {
-  test("le bouton reste désactivé sous 8 caractères, actif à partir de 8", () => {
+describe("ChangePasswordScreen — validation", () => {
+  test("pas de longueur minimale : actif dès que les deux champs sont identiques et non vides", () => {
     const { TextInput, TouchableOpacity } = require("react-native");
     let root!: ReturnType<typeof create>;
     act(() => { root = create(<ChangePasswordScreen />); });
@@ -60,10 +60,10 @@ describe("ChangePasswordScreen — règle des 8 caractères", () => {
       (t: any) => t.findAllByType(Text).some((x: any) => x.props.children === "Enregistrer et se reconnecter"),
     );
 
-    act(() => { nouveau.props.onChangeText("abc12"); confirmation.props.onChangeText("abc12"); });
-    expect(bouton()!.props.disabled).toBe(true);
-
-    act(() => { nouveau.props.onChangeText("abcd1234"); confirmation.props.onChangeText("abcd1234"); });
-    expect(bouton()!.props.disabled).toBe(false);
+    expect(bouton()!.props.disabled).toBe(true);                       // vide
+    act(() => { nouveau.props.onChangeText("abc"); confirmation.props.onChangeText("abd"); });
+    expect(bouton()!.props.disabled).toBe(true);                       // différents
+    act(() => { confirmation.props.onChangeText("abc"); });
+    expect(bouton()!.props.disabled).toBe(false);                      // court mais identique
   });
 });

@@ -37,11 +37,9 @@ export default function ChangePasswordScreen() {
   // retrouver écrasé à hauteur nulle : page blanche).
   useEffect(() => { Keyboard.dismiss(); }, []);
 
-  // Même règle que le serveur (8 caractères minimum) : sinon l'envoi est refusé
-  // sans que l'utilisateur comprenne pourquoi.
-  const MIN_LONGUEUR = 8;
-  const assezLong = newPwd.length >= MIN_LONGUEUR;
-  const isValid = assezLong && newPwd === confPwd;
+  // Pas de longueur minimale imposée (choix ARED) : un mot de passe non vide,
+  // identique dans les deux champs.
+  const isValid = newPwd.length > 0 && newPwd === confPwd;
 
   // Retour : la session (mot de passe temporaire) est abandonnée et l'on revient
   // à la connexion — plutôt qu'un écran précédent avec une session à moitié ouverte.
@@ -136,9 +134,6 @@ export default function ChangePasswordScreen() {
                 <Feather name={showNew ? "eye-off" : "eye"} size={rf(20)} color={C.textMuted} />
               </TouchableOpacity>
             </View>
-            <Text style={[s.ruleLabel, { marginTop: rs(6), color: newPwd.length === 0 || assezLong ? C.textMuted : C.danger }]}>
-              Au moins {MIN_LONGUEUR} caractères
-            </Text>
           </View>
 
           {/* ── Confirmer le mot de passe ── */}
