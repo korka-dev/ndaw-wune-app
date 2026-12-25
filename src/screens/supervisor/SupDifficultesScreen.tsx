@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { trackUsage } from "../../services/usage";
+import { useSuiviEcran } from "../../hooks/useSuiviEcran";
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   ActivityIndicator, RefreshControl,
@@ -19,7 +19,7 @@ import { useRafraichissementAuto } from "../../hooks/useRafraichissementAuto";
 // ── Composant ─────────────────────────────────────────────────────────────────
 
 export default function SupDifficultesScreen() {
-  useEffect(() => { trackUsage("difficultes").catch(() => {}); }, []);
+  useSuiviEcran("difficultes");
   const insets = useSafeAreaInsets();
   const { user, isOnline } = useStore();
 

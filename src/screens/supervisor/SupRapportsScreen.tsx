@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect } from "react";
-import { trackUsage } from "../../services/usage";
+import { useSuiviEcran } from "../../hooks/useSuiviEcran";
 import { View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet, Modal, ActivityIndicator, Alert, KeyboardAvoidingView, Platform } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -34,7 +34,7 @@ import TourTarget from "../../components/TourTarget";
 const TOTAL_STEPS = 2;
 
 export default function SupRapportsScreen() {
-  useEffect(() => { trackUsage("rapports").catch(() => {}); }, []);
+  useSuiviEcran("rapports");
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { user, isOnline, syncOffline } = useStore();

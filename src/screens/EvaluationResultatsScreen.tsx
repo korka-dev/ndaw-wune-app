@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { trackUsage } from "../services/usage";
+import { useSuiviEcran } from "../hooks/useSuiviEcran";
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   ActivityIndicator, RefreshControl, Modal, TextInput, Alert,
@@ -77,7 +77,7 @@ const STATUT_PROP: Record<string, string> = { proposee: "En attente de décision
 // ── Composant ─────────────────────────────────────────────────────────────────
 
 export default function EvaluationResultatsScreen() {
-  useEffect(() => { trackUsage("evaluations").catch(() => {}); }, []);
+  useSuiviEcran("evaluations");
   const insets = useSafeAreaInsets();
   const { user, isOnline } = useStore();
 

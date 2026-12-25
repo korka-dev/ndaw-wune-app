@@ -31,7 +31,7 @@ import {
 } from "../../services/cache";
 import { enqueueAction } from "../../services/db";
 import { lireBrouillon, enregistrerBrouillon, supprimerBrouillon, depuis } from "../../services/brouillons";
-import { trackUsage } from "../../services/usage";
+import { useSuiviEcran } from "../../hooks/useSuiviEcran";
 import { C } from "../../utils/theme";
 import { rf, rs } from "../../utils/responsive";
 import AppHeader from "../../components/AppHeader";
@@ -126,7 +126,7 @@ const estErreurReseau = (e: any) => !e?.response;
 // ── Écran principal ───────────────────────────────────────────────────────────
 
 export default function SupEvaluationScreen() {
-  useEffect(() => { trackUsage("evaluations").catch(() => {}); }, []);
+  useSuiviEcran("evaluations");
   const { user, isOnline, syncData } = useStore();
   const langueRaw   = syncData?.school?.langue ?? null;
   const langueEcole = langueRaw ? langueRaw.charAt(0).toUpperCase() + langueRaw.slice(1) : null;

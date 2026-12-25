@@ -14,7 +14,7 @@
  * sont soumis automatiquement.
  */
 import React, { useState, useCallback, useEffect, useMemo } from "react";
-import { trackUsage } from "../services/usage";
+import { useSuiviEcran } from "../hooks/useSuiviEcran";
 import {
   View, Text, TouchableOpacity, StyleSheet, ScrollView,
 } from "react-native";
@@ -153,7 +153,7 @@ function RapportCard({
 // ── Écran principal ────────────────────────────────────────────────────────
 
 export default function RapportsScreen() {
-  useEffect(() => { trackUsage("rapports").catch(() => {}); }, []);
+  useSuiviEcran("rapports");
   const router = useRouter();
   const { isOnline, user, syncOffline } = useStore();
   const [showForm,    setShowForm]    = useState(false);

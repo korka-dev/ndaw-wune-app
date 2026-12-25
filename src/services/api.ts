@@ -397,8 +397,9 @@ export const propositionsGroupeApi = {
 };
 
 // ── Logs d'utilisation (fonctionnalités ouvertes) ─────────────────────────────
+export interface UsageEvent { id?: string; feature: string; at: string; duration_seconds?: number }
 export const usageApi = {
-  record: (events: { feature: string; at?: string }[]) =>
+  record: (events: UsageEvent[]) =>
     api.post("/app/usage", { events }),
 };
 

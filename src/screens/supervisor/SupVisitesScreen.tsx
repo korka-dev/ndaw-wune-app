@@ -24,7 +24,7 @@ import {
 } from "../../services/cache";
 import { enqueueAction, getSupervisorTeachersCache } from "../../services/db";
 import { flushQueue } from "../../services/queue";
-import { trackUsage } from "../../services/usage";
+import { useSuiviEcran } from "../../hooks/useSuiviEcran";
 import { C } from "../../utils/theme";
 import { rf, rs } from "../../utils/responsive";
 import AppHeader from "../../components/AppHeader";
@@ -88,7 +88,7 @@ function ItemSaisie({ it, r, onChange }: { it: GrilleItemMobile; r: Reponse; onC
 }
 
 export default function SupVisitesScreen() {
-  useEffect(() => { trackUsage("visites").catch(() => {}); }, []);
+  useSuiviEcran("visites");
   const { user, isOnline } = useStore();
   const [profileOpen, setProfileOpen] = useState(false);
   const [onglet, setOnglet] = useState<Onglet>("nouvelle");

@@ -36,7 +36,7 @@ import {
   NOTIF_SETUP_MODAL_KEY,
 } from "../services/notifications";
 import NotificationSetupModal from "../components/NotificationSetupModal";
-import { trackUsage } from "../services/usage";
+import { useSuiviEcran } from "../hooks/useSuiviEcran";
 import { messageErreurApi } from "../utils/erreurApi";
 
 /* ── Utilitaires ─────────────────────────────────────────────── */
@@ -157,8 +157,8 @@ export default function HomeScreen() {
     AsyncStorage.removeItem(`timer-periode-${todayKey}`).catch(() => {});
   };
 
-  /* Traçage d'utilisation : ouverture de l'accueil / timer */
-  useEffect(() => { trackUsage("timer").catch(() => {}); }, []);
+  /* Traçage d'utilisation : visites de l'accueil et temps passé */
+  useSuiviEcran("accueil");
 
   /* Charger les segments déjà complétés et manqués depuis la persistance */
   useEffect(() => {

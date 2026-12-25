@@ -19,7 +19,7 @@ import { useRouter } from "expo-router";
 import { useStore } from "../store/useStore";
 import { remarquesApi } from "../services/api";
 import { enqueueAction } from "../services/db";
-import { trackUsage } from "../services/usage";
+import { useSuiviEcran } from "../hooks/useSuiviEcran";
 import { rs, rf } from "../utils/responsive";
 import BackButton from "../components/BackButton";
 import { C } from "../utils/theme";
@@ -73,7 +73,7 @@ export default function RemarquesChatScreen() {
   useRafraichissementAuto(() => remarquesApi.list().then(r => setEchanges(r.data ?? [])));
   const nbReponses = echanges.filter(e => !!e.reponse).length;
 
-  useEffect(() => { if (!inspecteur) trackUsage("remarques").catch(() => {}); }, [inspecteur]);
+  useSuiviEcran("remarques", !inspecteur);
 
   useEffect(() => {
     // Défilement automatique vers le dernier message

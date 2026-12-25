@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { trackUsage } from "../../services/usage";
+import { useSuiviEcran } from "../../hooks/useSuiviEcran";
 import {
   View, Text, ScrollView, TouchableOpacity, TextInput,
   StyleSheet, Animated, Modal, ActivityIndicator, RefreshControl,
@@ -91,7 +91,7 @@ function StatCard({
 }
 
 export default function SupPresencesScreen() {
-  useEffect(() => { trackUsage("presences").catch(() => {}); }, []);
+  useSuiviEcran("presences");
   const insets = useSafeAreaInsets();
   const { user, isOnline, syncOffline } = useStore();
 

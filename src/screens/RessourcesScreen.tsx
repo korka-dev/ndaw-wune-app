@@ -11,7 +11,7 @@
  * - Word / Excel / CSV → app native (IntentLauncher / Share)
  */
 import React, { useState, useCallback, useEffect } from "react";
-import { trackUsage } from "../services/usage";
+import { useSuiviEcran } from "../hooks/useSuiviEcran";
 import {
   View,
   Text,
@@ -331,7 +331,7 @@ function DocCard({
 // ── Écran principal ────────────────────────────────────────────────────────────
 
 export default function RessourcesScreen() {
-  useEffect(() => { trackUsage("ressources").catch(() => {}); }, []);
+  useSuiviEcran("ressources");
   const isOnline = useStore(st => st.isOnline);
   const user     = useStore(st => st.user);
 
