@@ -47,17 +47,29 @@ Le build se lance sur les serveurs Expo. Une fois terminé (10-20 min), tu reço
 
 ## 3. Mettre à jour l'app sans nouvel APK (OTA)
 
-Pour tous les changements JavaScript/TypeScript (nouvelles fonctionnalités, corrections de bugs, changements d'API…), pas besoin de rebuilder. Lance simplement :
+Pour tous les changements JavaScript/TypeScript (nouvelles fonctionnalités, corrections de bugs, changements d'API…), pas besoin de rebuilder. Commite, puis lance :
 
 ```bash
-eas update --branch preview --clear-cache --message "description du changement"
+npm run publier:ota -- "description du changement"
 ```
+
+Le script construit le bundle, vérifie l'adresse de l'API qu'il contient,
+publie ce même fichier, puis relit ce que les téléphones reçoivent. Avec
+`--essai` à la fin, tout est fait sauf la publication.
+
+### ⚠️ Ne pas lancer `eas update --environment …` à la main
+
+Avec `--environment`, l'outil ignore les fichiers `.env` (`EXPO_NO_DOTENV=1`)
+et ne lit que les variables enregistrées sur EAS. Il n'y en a aucune pour
+`preview` : le bundle appelle alors `http://10.0.2.2` et l'app ne joint plus
+l'API. C'est arrivé le 28/11/2026 (versions 1.1.0 à 1.4.1) et le 25/12/2026
+(1.5.0, corrigé en deux minutes).
 
 ### ⚠️ URL de l'API : le piège des fichiers .env
 
 `EXPO_PUBLIC_API_URL` est **inlinée dans le bundle** au moment du bundling.
 Contrairement à `eas build`, `eas update` n'utilise PAS le bloc `env` des
-profils de `eas.json` : il charge les fichiers `.env` locaux, dans cet ordre
+profils de `eas.json` : sans `--environment`, il charge les fichiers `.env` locaux, dans cet ordre
 de priorité décroissante :
 
 ```
@@ -192,7 +204,7 @@ les OTA de la branche 1.0.0.
 | Situation | Commande |
 |---|---|
 | Premier build / nouveau module natif | `eas build --profile preview --platform android` |
-| Mise à jour JS/TS (bugfix, feature…) | `eas update --branch preview --clear-cache --message "..."` |
+| Mise à jour JS/TS (bugfix, feature…) | `npm run publier:ota -- "..."` |
 | Après git pull / changement package.json | `npm install` |
 
 **Note ponctuelle** : les APK déjà installés avant l'ajout de la config
